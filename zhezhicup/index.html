@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二届“折纸杯”线上联考</title>
+<meta name="description" content="第二届“折纸杯”线上联考考试说明与题型分值附表">
+<!--
+  由 main.docx 转换而来。全部文字均为可编辑的真文本（无位图、无 JS、无外部资源）。
+  结构：<main.document> 连续单栏 → 正文 h1/h2/p/table → 两个 <section.appendix>。
+  交互：正文里两个「附表」链接分别指向 #rs（热身题表）与 #sx（正赛数学+逻辑推理两表），
+        由 CSS :target 控制显隐，同一时刻只展开一个；「收起」链接指向 #top 清空 target。
+  改文字：直接编辑标签内容；改排版：改下方 <style> 开头 :root 里的变量。
+-->
+<style>
+/* ---------- 可调参数：改这里就能整体换样式 ---------- */
+:root {
+  --font-body: "Times New Roman", Times, "FangSong", "仿宋", "STFangsong", "FangSong_GB2312", serif;
+  --font-heading: "黑体", "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  --ink: #1a1a1a;
+  --muted: #6b7280;
+  --rule: #d4d7dc;
+  --cell-rule: #8b9098;
+  --link: #1155cc;
+  --accent: #f5f7fa;
+  --content-w: 720px;      /* 正文单栏宽度 */
+  --body-size: 14pt;
+  --line: 2;               /* 相对行高，比原 Word 网格略松 */
+  --title-size: 20pt;
+  --appendix-size: 16pt;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 56px 24px 120px;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: var(--line);
+}
+
+.document { max-width: var(--content-w); margin: 0 auto; }
+
+p { margin: 0 0 .35em; text-align: justify; }
+.indent { text-indent: 2em; }        /* 首行缩进两字符，保留原 docx 习惯 */
+
+.doc-title {
+  margin: 0 0 1.1em;
+  padding-bottom: .6em;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-heading);
+  font-size: var(--title-size);
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.appendix-title {
+  margin: 1.6em 0 .7em;
+  font-family: var(--font-heading);
+  font-size: var(--appendix-size);
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.section-title {
+  margin: 1.5em 0 .3em;
+  font-family: var(--font-heading);
+  font-size: var(--body-size);
+  font-weight: 600;
+  line-height: 1.9;
+  text-align: left;
+}
+
+.signature { text-align: right; }
+strong { font-weight: 700; }
+
+/* ---------- 链接：「附表」正文文字不变，徽标由伪元素生成 ---------- */
+a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+a:hover, a:focus-visible { color: #0a3d99; }
+a.ref { font-weight: 600; }
+a.ref::after { content: " ↗"; font-weight: 400; font-size: .85em; }
+a.ext { text-decoration-style: solid; }
+
+/* ---------- 表格 ---------- */
+.tbl {
+  border-collapse: collapse;
+  margin: 1.2em auto 1.6em;
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  table-layout: fixed;
+}
+.tbl.cols-subjects { width: 86%; }
+.tbl.cols-prize    { width: 96%; }
+.tbl.cols-questions{ width: 100%; }
+
+.tbl th, .tbl td {
+  border: 1px solid var(--cell-rule);
+  padding: .55em .35em;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 400;
+  word-break: break-word;
+}
+.tbl th { background: var(--accent); }
+.tbl tbody tr:hover { background: #fafbfd; }
+
+/* ---------- 附表区：默认隐藏，:target 展开（天然互斥，零 JS） ---------- */
+.appendix { display: none; }
+.appendix:target {
+  display: block;
+  margin-top: 2.4em;
+  padding-top: 1.2em;
+  border-top: 2px solid var(--rule);
+  animation: reveal .24s ease-out;
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .appendix:target { animation: none; }
+}
+
+.close {
+  display: inline-block;
+  float: right;
+  margin-top: .3em;
+  padding: .15em .6em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 9pt;
+  line-height: 1.8;
+  color: var(--muted);
+  text-decoration: none;
+}
+.close:hover { background: var(--accent); color: var(--ink); }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 760px) {
+  body { padding: 28px 16px 80px; font-size: 13pt; }
+  .tbl { font-size: 11pt; width: 100% !important; }
+  .tbl th, .tbl td { padding: .38em .2em; }
+  .doc-title { font-size: 17pt; }
+  .appendix-title { font-size: 14pt; }
+}
+</style>
+</head>
+<body>
+<main class="document" id="top">
+  <!-- ===== 正文（连续单栏，无分页） ===== -->
+  <h1 class="doc-title">第 二 届 “ 折 纸 杯 ” 线 上 联 考</h1>
+  <p class="indent">线上联考（杯赛）是指由民间数学爱好者组织的公益性高考数学模拟考试，自愿参赛，不收取费用。</p>
+  <p class="indent">折纸杯线上联考的杯主是@折纸の新手，第二届折纸杯数学科目考试旨在模拟2027年高考天津卷，有关信息介绍如下：</p>
+  <h2 class="section-title">一、考试日期</h2>
+  <p class="indent">2027年1月末，具体待定。</p>
+  <h2 class="section-title">二、考试科目</h2>
+  <p class="indent">第二届折纸杯设数学、逻辑推理两个科目，其中数学为主科，详细信息如下：</p>
+  <table class="tbl cols-subjects" aria-label="表格 1">
+    <colgroup><col style="width:23.20%"><col style="width:16.22%"><col style="width:23.35%"><col style="width:37.24%"></colgroup>
+    <tr>
+      <th scope="col">考试科目</th>
+      <th scope="col">满分</th>
+      <th scope="col">考试时长</th>
+      <th scope="col">题型</th>
+    </tr>
+    <tr>
+      <td>数学</td>
+      <td>150分</td>
+      <td>120分钟</td>
+      <td>天津卷高考题型</td>
+    </tr>
+    <tr>
+      <td>逻辑推理</td>
+      <td>100分</td>
+      <td>60分钟</td>
+      <td>系列题型1</td>
+    </tr>
+  </table>
+  <p class="indent">数学科目的考试范围为高中数学，推荐参加2027年天津高考的高三学生参与，不适合未学完高中数学知识者。</p>
+  <p class="indent">逻辑推理科目可能涉及简单的经典逻辑学内容，但命题采用非形式语言，相当于没有门槛，小学生都可以来参与！</p>
+  <p class="indent">详细题型见<a class="ref" href="#sx" title="查看正赛数学与逻辑推理学科题型与分值" aria-label="查看正赛数学与逻辑推理学科题型与分值">附表</a>。</p>
+  <h2 class="section-title">三、热身题</h2>
+  <p class="indent">考前两周左右设置共13道热身题，每日一题，共30分。详细题型见<a class="ref" href="#rs" title="查看热身题题型与分值" aria-label="查看热身题题型与分值">附表</a>。</p>
+  <h2 class="section-title">四、奖励设置</h2>
+  <p class="indent">（一）奖金</p>
+  <p class="indent">奖金按照综合得分排名发放。综合得分满分100分，计算公式为：<strong>热身题得分 + 正赛数学得分 × 0.4 + 逻辑推理得分 × 0.1</strong>。</p>
+  <table class="tbl cols-prize" aria-label="表格 2">
+    <colgroup><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"></colgroup>
+    <tr>
+      <th scope="col">名次</th>
+      <th scope="col">1</th>
+      <th scope="col">2</th>
+      <th scope="col">3</th>
+      <th scope="col">4</th>
+      <th scope="col">5</th>
+    </tr>
+    <tr>
+      <td>奖金</td>
+      <td>9.1元</td>
+      <td>7.8元</td>
+      <td>6.7元</td>
+      <td>1.3元</td>
+      <td>0.91元</td>
+    </tr>
+  </table>
+  <p class="indent">综合得分相同的，正赛数学得分高者优先；仍然相同的，相应奖金平分。</p>
+  <p class="indent">（二）荣誉证书</p>
+  <p class="indent">正赛数学得分前六名获得者，将颁发电子荣誉证书。</p>
+  <h2 class="section-title">五、注意事项</h2>
+  <p class="indent">1. 考生使用雨课堂上传答案，详细使用教程见<a class="ext" href="https://og-ts.github.io/ogts-test-repo/zhezhicup/ykt.pdf">258杯教程文件</a>。</p>
+  <p class="indent">2. 上传答案时，<strong>考生应上传草稿纸</strong>。未上传草稿纸的，不影响单科成绩与排名，但相应得分不计入综合得分。</p>
+  <p class="indent">3. 作答截止前，请勿交流答案，特别是不要将答案发至群内；不允许使用人工智能工具作答或辅助作答。</p>
+  <p class="indent">4. 本文最终解释权折纸杯命题组所有。</p>
+  <p class="signature">折纸杯命题组</p>
+  <p class="signature">2026年12月5日</p>
+
+  <!-- ===== 附表区 rs：默认隐藏，点击 #rs / #sx 由 CSS :target 显示 ===== -->
+  <section class="appendix" id="rs" aria-label="热身题题型与分值">
+    <a class="close" href="#top" aria-label="收起热身题题型与分值">收起 ↑</a>
+    <h2 class="appendix-title">热 身 题 题 型 与 分 值</h2>
+    <table class="tbl cols-questions" aria-label="表格 3">
+    <colgroup><col style="width:11.90%"><col style="width:29.01%"><col style="width:18.79%"><col style="width:40.31%"></colgroup>
+    <tr>
+      <th scope="col">题号</th>
+      <th scope="col">题型</th>
+      <th scope="col">分值</th>
+      <th scope="col">（第一）命题人</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>逻辑推理简答题</td>
+      <td>0</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>数学单项选择题</td>
+      <td>1.5</td>
+      <td>@老头团长668</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>数学填空题</td>
+      <td>1.5</td>
+      <td>@Mr.白</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>数学解答题</td>
+      <td>4.5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>数学单项选择题</td>
+      <td>1.5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>数学填空题</td>
+      <td>1.5</td>
+      <td>@老头团长668</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>数学解答题</td>
+      <td>4.5</td>
+      <td>@折纸の新手</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>数学单项选择题</td>
+      <td>1.5</td>
+      <td>@老头团长668</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>数学填空题</td>
+      <td>1.5</td>
+      <td>@折纸の新手</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>数学解答题</td>
+      <td>4.5</td>
+      <td>@Mr.白</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>数学单项选择题</td>
+      <td>1.5</td>
+      <td>@wzy</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>数学填空题</td>
+      <td>1.5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>数学解答题</td>
+      <td>4.5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+  </table>
+  </section>
+
+  <!-- ===== 附表区 sx：默认隐藏，点击 #rs / #sx 由 CSS :target 显示 ===== -->
+  <section class="appendix" id="sx" aria-label="正赛数学与逻辑推理学科题型与分值">
+    <a class="close" href="#top" aria-label="收起正赛数学与逻辑推理学科题型与分值">收起 ↑</a>
+    <h2 class="appendix-title">正 赛 数 学 学 科 题 型 与 分 值</h2>
+    <table class="tbl cols-questions" aria-label="表格 4">
+    <colgroup><col style="width:11.90%"><col style="width:29.01%"><col style="width:18.78%"><col style="width:40.32%"></colgroup>
+    <tr>
+      <th scope="col">题号</th>
+      <th scope="col">题型</th>
+      <th scope="col">分值</th>
+      <th scope="col">（第一）命题人</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td>@老头团长668</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td>@老头团长668</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>填空题</td>
+      <td>5</td>
+      <td>@折纸の新手</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>填空题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>填空题</td>
+      <td>5</td>
+      <td>@折纸の新手</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>填空题</td>
+      <td>5</td>
+      <td>@折纸の新手</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>填空题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>填空题</td>
+      <td>5</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>解答题</td>
+      <td>14</td>
+      <td>@老头团长668</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>解答题</td>
+      <td>15</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>解答题</td>
+      <td>15</td>
+      <td>@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>解答题</td>
+      <td>15</td>
+      <td>@Mr.白</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>解答题</td>
+      <td>16</td>
+      <td>@Mr.白</td>
+    </tr>
+  </table>
+    <h2 class="appendix-title">正 赛 逻 辑 推 理 学 科 题 型 与 分 值</h2>
+    <table class="tbl cols-questions" aria-label="表格 5">
+    <colgroup><col style="width:11.90%"><col style="width:29.01%"><col style="width:18.78%"><col style="width:40.32%"></colgroup>
+    <tr>
+      <th scope="col">题号</th>
+      <th scope="col">题型</th>
+      <th scope="col">分值</th>
+      <th scope="col">命题人</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>单项选择题</td>
+      <td>5</td>
+      <td rowspan="12">@鿫鿬_</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>单项选择题</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>单项选择题</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>单项选择题</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>单项选择题</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>单项选择题</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>单项选择题</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>单项选择题</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>单项选择题</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>非选择题</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>非选择题</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>非选择题</td>
+      <td>40</td>
+    </tr>
+  </table>
+  </section>
+</main>
+</body>
+</html>
